@@ -1,0 +1,18 @@
+﻿@{
+    ViewData["Title"] = "Quiz results";
+    var rows = (IEnumerable<dynamic>)ViewBag.Rows;
+}
+
+<h1>Quiz results</h1>
+
+<div style="font-size:20px; margin: 10px 0 18px;">
+    Right answers @ViewBag.Right out of @ViewBag.Total
+</div>
+
+<ol>
+    @foreach (var r in rows)
+    {
+        <li>@r.Text</li>
+    }
+</ol>
+

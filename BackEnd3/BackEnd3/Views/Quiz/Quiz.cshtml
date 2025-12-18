@@ -1,0 +1,32 @@
+﻿@model Backend3.Models.QuizStepVm
+@{
+    ViewData["Title"] = "Quiz";
+}
+
+<h1>Quiz</h1>
+
+<form method="post" class="quiz-form">
+    <div class="quiz-block">
+        <div class="quiz-prompt">@Model.Prompt</div>
+
+        <input asp-for="Answer" class="quiz-input" />
+
+        <div class="quiz-error">
+            <span asp-validation-for="Answer"></span>
+        </div>
+    </div>
+
+    <div class="quiz-actions">
+        <button type="submit"
+                class="btn btn-default quiz-btn"
+                formaction="@Url.Action("Next", "Quiz")">
+            Next
+        </button>
+
+        <button type="submit"
+                class="btn btn-primary quiz-btn quiz-btn-primary"
+                formaction="@Url.Action("Finish", "Quiz")">
+            Finish
+        </button>
+    </div>
+</form>
